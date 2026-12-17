@@ -1,35 +1,61 @@
-# BD Express Cargo
+# BD Express Cargo · From paper records to a Windows application
 
-**The receipt says five shirts. The first box contains three. Where are the other two?** I built a Windows application for a Canada–Bangladesh courier so staff can trace each item from the original booking to the box that carries it.
+**How do you replace a courier’s paper records without changing the way customers book?** I built BD Express Cargo from scratch for a courier operating between Canada and Bangladesh. Customers still bring their items to us in person. Staff now use one application to record the booking, track payments, pack shipments and prepare delivery instructions.
 
-![A booking for five shirts splits into three shirts in B1 and two in B2.](assets/packing.svg)
+![A customer hands over clothing at the counter. Staff enter the booking and pack the goods. The shipment travels from Canada to Bangladesh, where a courier delivers the parcel.](assets/courier-journey.png)
+
+*From the counter in Canada to the recipient in Bangladesh.*
+
+## What the paper process taught me
+
+I started with the records the business already used. A customer needs a receipt for everything they handed over. The person packing a box needs to know what went inside it. The team opening that box in Bangladesh needs to know which items belong to each person.
+
+Those lists can look quite different. **One box can carry several customers’ orders, and one order can travel in several boxes.** I designed the application to keep each item linked to its booking as staff pack it.
 
 ## Follow a booking
 
-The examples below come from the application’s document previews for a fictional shipment from Toronto to Dhaka.
+The names and orders below are fictional. The document excerpts come from the Windows application.
 
-### 1. What did the customer send?
+### At the counter in Canada
 
-Staff enter five cotton shirts once, each weighing 200 grams. The receipt records the full order and its payment status. It stays the same even if staff later move items between boxes.
+Maya brings in two scarves and a sweater for Nadia in Dhaka. A staff member enters both people’s details, lists the items and records the charges. The application assigns a booking number and produces a receipt.
 
-![Customer receipt for five cotton shirts at 200 grams each, with the order total and outstanding balance.](assets/customer-receipt.png)
+![Receipt for booking CABD-00001 showing Maya’s two scarves and one sweater for Nadia, with ten Canadian dollars still due.](assets/booking.png)
 
-### 2. What went into each box?
+*The receipt shows what Maya handed over and how much she owes. Staff can use the booking number to find the order when she pays.*
 
-At packing time, staff assign three shirts to B1 and two to B2. Both entries point back to the same item on the booking. The packing slip shows the weight of the shirts separately from the gross weight of each box.
+### Packing for the trip
 
-![The customs packing slip lists 600 grams of shirts in B1 and 400 grams in B2, with each box’s gross weight in a separate column.](assets/packing-slip.png)
+A second customer, Omar, sends two books to Rafi in Sylhet. Staff pack both orders into the same box, labelled **B1**. The box travels as one shipment, but the two bookings stay separate.
 
-### 3. What should arrive in Dhaka?
+During development, I added a way to enter the weight of a packed box once. I made that weight appear on both the list used at the border and the instructions sent to the receiving team. B1 weighs **2.3 kg** including packaging.
 
-The receiving team checks the **Packed Items** line for each box. If only B1 arrives, all three shirts in that box are accounted for. Staff can trace the other two to B2 before reporting anything missing.
+### When the box arrives in Bangladesh
 
-![The Bangladesh handoff sheet pairs B1 with three shirts and B2 with two shirts for the same sample recipient.](assets/handoff-sheet.png)
+The team opens B1 and needs to answer one question. **Which items go to each person?**
 
-## How I checked the quantities
+![Two entries for box B1. Nadia in Dhaka receives two scarves and a sweater. Rafi in Sylhet receives two books.](assets/delivery.png)
 
-I generated all three documents from the same sample data and checked that the two handoff quantities added up to the receipt total. I also tested what happens when a packed item can no longer be traced to a booking. The application blocks the handoff export until staff review the allocation.
+*Read down the right column. Nadia gets the clothing and Rafi gets the books. The 2.3 kg on the left refers to the same box in both rows.*
 
-I built the English and Bangla interface in **C# with .NET and Avalonia**. **SQLite** stores bookings, payments and shipment records locally. The software and business records remain private.
+## How the application evolved
+
+| What staff needed | What I built |
+| :--- | :--- |
+| Find an order when a customer calls | Searchable orders with sender, recipient, item and payment details. |
+| Work in English and Bangla | A language switch and a bilingual layout that fits smaller screens. |
+| Correct a mistake after packing | A check that requires staff to unpack an item before deleting it from an order. |
+| Keep track of shipping costs | Baggage and cargo costs that staff can review and edit from the expenses screen. |
+
+I built the desktop application in **C# and .NET**, using **Avalonia** for the interface and **SQLite** for local records. I tested the workflow with fictional orders, including a split shipment where each box had to show only the items inside it. I also tested an update on an isolated installation and verified that the saved records survived it.
+
+## What I plan to build next
+
+- **Customer access** — a website and a mobile application.
+- **Shared records** — a database that staff can use from multiple devices and locations.
+- **Business accounts** — a way for small and medium-sized businesses to manage recurring shipments.
+- **Marketing automation** — an agent to prepare marketing content for the courier.
+
+The application, source code and customer records remain private.
 
 [Ayman Azad · All projects](https://github.com/aymanazad600)
