@@ -1,61 +1,64 @@
 # BD Express Cargo · From paper records to a Windows application
 
-**How do you replace a courier’s paper records without changing the way customers book?** I built BD Express Cargo from scratch for a courier operating between Canada and Bangladesh. Customers still bring their items to us in person. Staff now use one application to record the booking, track payments, pack shipments and prepare delivery instructions.
+**Two customers’ orders can travel in one box. How does the team in Bangladesh know who gets what?**
 
-![The Shipment screen shows two colour-coded orders on the left and the contents of their shared box on the right.](assets/shipment-workspace.png)
-
-*The Shipment screen. Blue marks Maya’s order and pink marks Omar’s. The same colours follow their items into box B1 on the right.*
-
-## What the paper process taught me
-
-I started with the records the business already used. A customer needs a receipt for everything they handed over. The person packing a box needs to know what went inside it. The team opening that box in Bangladesh needs to know which items belong to each person.
-
-Those lists can look quite different. **One box can carry several customers’ orders, and one order can travel in several boxes.** I designed the application to keep each item linked to its booking as staff pack it.
+I built a Windows application from scratch for a Canada–Bangladesh courier. Customers still book in person. I replaced the paper records behind the counter with a system that links each item to its sender, recipient and shipping box.
 
 ## Follow a booking
 
-The names and orders below are fictional. The document excerpts come from the Windows application.
+Maya brings two scarves and a sweater to the counter in Toronto. She wants them delivered to Nadia in Dhaka. Staff enter both sets of contact details in **New Booking**, then enter the weight and rate. The application calculates the charge.
 
-### At the counter in Canada
+![New Booking in English with Maya as the sender, Nadia as the recipient and a one-kilogram booking at CAD 10 per kilogram.](assets/new-booking.png)
 
-Maya brings in two scarves and a sweater for Nadia in Dhaka. A staff member enters both people’s details, lists the items and records the charges. The application assigns a booking number and produces a receipt.
+*The total is CAD 10. Maya hasn’t paid yet, so the amount paid is zero. All examples use fictional bookings.*
 
-![Receipt for booking CABD-00001 showing Maya’s two scarves and one sweater for Nadia, with ten Canadian dollars still due.](assets/booking.png)
+<details>
+<summary><strong>See the same booking in English and Bangla</strong></summary>
 
-*The receipt shows what Maya handed over and how much she owes. Staff can use the booking number to find the order when she pays.*
+Staff can switch languages without re-entering the booking. The bilingual view pairs each English label with its Bangla translation.
 
-### Packing for the trip
+![The same order with English and Bangla labels for contacts, charges and payment.](assets/new-booking-bilingual.png)
 
-A second customer, Omar, sends two books to Rafi in Sylhet. Staff pack both orders into the same box, labelled **B1**. The box travels as one shipment, but the two bookings stay separate.
+</details>
 
-During development, I added a way to enter the weight of a packed box once. I made that weight appear on both the list used at the border and the instructions sent to the receiving team. The items weigh **2 kg**. With packaging, the box weighs **2.3 kg**.
+### From booking to receipt
 
-### Assigning the box to cargo
+When staff save the booking, the application assigns **CABD-00001**. They add the individual items under Orders and generate a receipt. The same number lets them find the order when Maya pays.
 
-Staff select B1 in the list of unassigned boxes and add it to the Toronto–Bangladesh cargo record. The application counts the box once, even though it contains two orders.
+![Maya’s receipt lists two scarves, one sweater and a balance of CAD 10.](assets/booking.png)
 
-![Cargo screen showing B1 assigned to a shipment with two orders and a total gross weight of 2.3 kg.](assets/cargo-workspace.png)
+### Two orders, one box
 
-*The box has moved from the list on the left to the selected cargo on the right. Its status is still Preparing.*
+Omar brings in two books for Rafi in Sylhet. Staff pack both orders into box **B1**. I kept each item linked to its original booking so the receiving team can separate the orders again.
 
-### When the box arrives in Bangladesh
+![Shipment shows Maya’s and Omar’s orders on the left and the contents of box B1 on the right.](assets/shipment-workspace.png)
 
-The team opens B1 and needs to answer one question. **Which items go to each person?**
+*Follow the colours into B1 on the right. Blue marks Maya’s clothing and pink marks Omar’s books.*
 
-![Two entries for box B1. Nadia in Dhaka receives two scarves and a sweater. Rafi in Sylhet receives two books.](assets/delivery.png)
+### Preparing the shipment
 
-*Read down the right column. Nadia gets the clothing and Rafi gets the books. The 2.3 kg on the left refers to the same box in both rows.*
+The items weigh **2 kg**. With packaging, B1 weighs **2.3 kg**. Staff enter that weight once and assign B1 to the Toronto–Bangladesh cargo record.
 
-## How the application evolved
+![Cargo shows one assigned box, two orders and a total weight of 2.3 kg.](assets/cargo-workspace.png)
 
-| What staff needed | What I built |
-| :--- | :--- |
-| Find an order when a customer calls | Searchable orders with sender, recipient, item and payment details. |
-| Work in English and Bangla | A language switch and a bilingual layout that fits smaller screens. |
-| Correct a mistake after packing | A check that requires staff to unpack an item before deleting it from an order. |
-| Keep track of shipping costs | Baggage and cargo costs that staff can review and edit from the expenses screen. |
+*The cargo record counts the box once, even though it contains two orders.*
 
-I built the desktop application in **C# and .NET**, using **Avalonia** for the interface and **SQLite** for local records. I tested the workflow with fictional orders, including a split shipment where each box had to show only the items inside it. I also tested an update on an isolated installation and verified that the saved records survived it.
+### Who receives what?
+
+When the team opens B1 in Bangladesh, the delivery list separates its contents by recipient. Nadia gets the clothing in Dhaka. Rafi gets the books in Sylhet.
+
+![The delivery list groups the contents of B1 by recipient and destination.](assets/delivery.png)
+
+*The same booking details now serve two purposes. Maya’s receipt shows what she sent. The delivery list tells staff what to give each recipient.*
+
+<details>
+<summary><strong>Implementation and testing</strong></summary>
+
+I built the interface with **C#, .NET and Avalonia** and used **SQLite** for local storage. An order can span several boxes, so the application records how many units of each item go into each box. Staff must unpack an item before deleting it from the order.
+
+I tested both directions with fictional data. Two orders shared one box in the example above. In a separate test, I split five units between two boxes and verified that the delivery list showed three in one box and two in the other. I also tested an update on an isolated installation and verified that it preserved the saved records.
+
+</details>
 
 ## What I plan to build next
 
