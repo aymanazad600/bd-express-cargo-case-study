@@ -2,9 +2,9 @@
 
 **How do you replace a courier’s paper records without changing the way customers book?** I built BD Express Cargo from scratch for a courier operating between Canada and Bangladesh. Customers still bring their items to us in person. Staff now use one application to record the booking, track payments, pack shipments and prepare delivery instructions.
 
-![A customer hands over clothing at the counter. Staff enter the booking and pack the goods. The shipment travels from Canada to Bangladesh, where a courier delivers the parcel.](assets/courier-journey.png)
+![The Shipment screen shows two colour-coded orders on the left and the contents of their shared box on the right.](assets/shipment-workspace.png)
 
-*From the counter in Canada to the recipient in Bangladesh.*
+*The Shipment screen. Blue marks Maya’s order and pink marks Omar’s. The same colours follow their items into box B1 on the right.*
 
 ## What the paper process taught me
 
@@ -28,7 +28,15 @@ Maya brings in two scarves and a sweater for Nadia in Dhaka. A staff member ente
 
 A second customer, Omar, sends two books to Rafi in Sylhet. Staff pack both orders into the same box, labelled **B1**. The box travels as one shipment, but the two bookings stay separate.
 
-During development, I added a way to enter the weight of a packed box once. I made that weight appear on both the list used at the border and the instructions sent to the receiving team. B1 weighs **2.3 kg** including packaging.
+During development, I added a way to enter the weight of a packed box once. I made that weight appear on both the list used at the border and the instructions sent to the receiving team. The items weigh **2 kg**. With packaging, the box weighs **2.3 kg**.
+
+### Assigning the box to cargo
+
+Staff select B1 in the list of unassigned boxes and add it to the Toronto–Bangladesh cargo record. The application counts the box once, even though it contains two orders.
+
+![Cargo screen showing B1 assigned to a shipment with two orders and a total gross weight of 2.3 kg.](assets/cargo-workspace.png)
+
+*The box has moved from the list on the left to the selected cargo on the right. Its status is still Preparing.*
 
 ### When the box arrives in Bangladesh
 
