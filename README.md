@@ -1,39 +1,35 @@
 # BD Express Cargo
 
-I built a Windows application for a courier business that ships between Canada and Bangladesh. Staff use the same booking to record payments, pack items into boxes and prepare documents for delivery.
+**The receipt says five shirts. The first box contains three. Where are the other two?** I built a Windows application for a Canada–Bangladesh courier so staff can trace each item from the original booking to the box that carries it.
 
-**One order can travel in several boxes.** The person receiving a box needs to know exactly what is inside it. A receipt showing the whole order answers a different question.
-
-![One booking for five shirts splits into three in box B1 and two in box B2.](assets/packing.svg)
+![A booking for five shirts splits into three shirts in B1 and two in B2.](assets/packing.svg)
 
 ## Follow a booking
 
-Suppose a customer sends five shirts. Three fit in the first box and two go in the second.
+The examples below come from the application’s document previews for a fictional shipment from Toronto to Dhaka.
 
-| Where staff look | What they see | What they can check |
-| --- | --- | --- |
-| Booking | 5 shirts | What the customer handed over |
-| Receipt | 5 shirts and the payment record | What the customer paid for |
-| Box B1 | 3 shirts | What to unpack from the first box |
-| Box B2 | 2 shirts | What should arrive separately |
+### 1. What did the customer send?
 
-If only B1 has arrived, staff can account for three shirts and trace the other two to B2. Printing the full order quantity on each box would have implied ten shirts.
+Staff enter five cotton shirts once, each weighing 200 grams. The receipt records the full order and its payment status. It stays the same even if staff later move items between boxes.
 
-## What I built
+![Customer receipt for five cotton shirts at 200 grams each, with the order total and outstanding balance.](assets/customer-receipt.png)
 
-- **Booking and payment records.** Staff can look up customers, enter a booking and review payments and outstanding balances.
-- **Packing and shipment tracking.** Staff can split a single item line across boxes and trace each packed quantity back to the order.
-- **Document previews.** Receipts, customs documents and the Bangladesh handoff list use the same order information. Staff can adjust a preview without rewriting the booking.
-- **English and Bangla screens.** Staff can switch the interface language while working with the same records.
+### 2. What went into each box?
 
-## How I checked it
+At packing time, staff assign three shirts to B1 and two to B2. Both entries point back to the same item on the booking. The packing slip shows the weight of the shirts separately from the gross weight of each box.
 
-I ran 252 checks on fictional data and the Windows interface. For the split above, I verified that each handoff row showed its own quantity. I also checked updates on an isolated installation, including the backup step and whether the database stayed unchanged through the update.
+![The customs packing slip lists 600 grams of shirts in B1 and 400 grams in B2, with each box’s gross weight in a separate column.](assets/packing-slip.png)
 
-The application uses **C# and .NET** for the workflow, **Avalonia** for the Windows interface and **SQLite** for local storage.
+### 3. What should arrive in Dhaka?
 
----
+The receiving team checks the **Packed Items** line for each box. If only B1 arrives, all three shirts in that box are accounted for. Staff can trace the other two to B2 before reporting anything missing.
 
-This case study uses a fictional shipment. The application, source code and business records are private.
+![The Bangladesh handoff sheet pairs B1 with three shirts and B2 with two shirts for the same sample recipient.](assets/handoff-sheet.png)
 
-[More projects by Ayman Azad](https://github.com/aymanazad600) · [LinkedIn](https://www.linkedin.com/in/ayman-azad-analytics/)
+## How I checked the quantities
+
+I generated all three documents from the same sample data and checked that the two handoff quantities added up to the receipt total. I also tested what happens when a packed item can no longer be traced to a booking. The application blocks the handoff export until staff review the allocation.
+
+I built the English and Bangla interface in **C# with .NET and Avalonia**. **SQLite** stores bookings, payments and shipment records locally. The software and business records remain private.
+
+[Ayman Azad · All projects](https://github.com/aymanazad600)
