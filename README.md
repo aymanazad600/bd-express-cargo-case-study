@@ -4,6 +4,8 @@
 
 I built a Windows application from scratch for a Canada–Bangladesh courier. Customers still book in person. I replaced the paper records behind the counter with a system that links each item to its sender, recipient and shipping box.
 
+**[Try the interactive demo →](https://aymanazad600.github.io/bd-express-cargo-case-study/)** · Pack two sample orders, assign boxes to cargo and see what each recipient gets.
+
 ## Follow a booking
 
 Maya brings two scarves and a sweater to the counter in Toronto. She wants them delivered to Nadia in Dhaka. Staff enter both sets of contact details in **New Booking**, then enter the weight and rate. The application calculates the charge.
